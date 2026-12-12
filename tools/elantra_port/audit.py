@@ -9,6 +9,7 @@ import sys
 BASELINE = "06687fdd42ffcc545efef2667ebe47a1b49614f4"
 EXPECTED_OPENDBC = "a6351725bffcebc483765e977920314f57236ecc"
 REVIEWED_PATHS = {
+  ".github/workflows/elantra-offline-checks.yaml",
   "tools/elantra_port/audit.py",
   "tools/elantra_port/test_audit.py",
   "tools/elantra_port/README.md",
