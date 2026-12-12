@@ -1,0 +1,20 @@
+name: Elantra offline checks
+on:
+  push:
+    branches: [elantra-2024-port-hardening]
+  pull_request:
+    branches: [elantra-2024-port]
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test audit failure modes
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest discover -s tools/elantra_port -p 'test_*.py' -v
